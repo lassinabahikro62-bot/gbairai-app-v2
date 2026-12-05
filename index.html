@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#075E54">
+  <title>GBAIRAI APP</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f7f8;
+      color: #172b2b;
+    }
+    header {
+      background: #075e54;
+      color: white;
+      padding: 22px 18px;
+    }
+    header h1 { margin: 0; font-size: 25px; }
+    header p { margin: 6px 0 0; opacity: .85; }
+    .search { padding: 15px; }
+    .search input {
+      width: 100%;
+      padding: 14px;
+      border: 0;
+      border-radius: 12px;
+      background: white;
+      font-size: 15px;
+    }
+    .tabs {
+      display: flex;
+      justify-content: space-around;
+      background: white;
+      padding: 14px 4px;
+      font-weight: bold;
+      color: #075e54;
+    }
+    .section { padding: 18px; }
+    .section h2 { font-size: 19px; }
+    .welcome {
+      background: white;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 3px 12px #0000000d;
+    }
+    .welcome h2 { color: #075e54; }
+    .welcome p { line-height: 1.5; color: #617171; }
+    .person {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      background: white;
+      padding: 14px;
+      margin-top: 10px;
+      border-radius: 13px;
+    }
+    .avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #d8eee9;
+      color: #075e54;
+      display: grid;
+      place-items: center;
+      font-weight: bold;
+      font-size: 18px;
+    }
+    .person p { margin: 5px 0 0; color: #849090; font-size: 13px; }
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #849090;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>GBAIRAI APP</h1>
+    <p>Connecte-toi au monde.</p>
+  </header>
+
+  <div class="search">
+    <input type="search" placeholder="Rechercher une discussion...">
+  </div>
+
+  <nav class="tabs">
+    <span>Discussions</span>
+    <span>Contacts</span>
+    <span>Profil</span>
+  </nav>
+
+  <main class="section">
+    <div class="welcome">
+      <h2>Bienvenue sur GBAIRAI APP</h2>
+      <p>Une nouvelle façon de communiquer avec tes proches, simplement et rapidement.</p>
+    </div>
+
+    <h2>Discussions récentes</h2>
+
+    <div class="person">
+      <div class="avatar">A</div>
+      <div><strong>Aminata</strong><p>Bienvenue sur GBAIRAI APP !</p></div>
+    </div>
+
+    <div class="person">
+      <div class="avatar">K</div>
+      <div><strong>Kévin</strong><p>Salut, comment vas-tu ?</p></div>
+    </div>
+
+    <div class="person">
+      <div class="avatar">S</div>
+      <div><strong>Sarah</strong><p>À bientôt !</p></div>
+    </div>
+  </main>
+
+  <footer>GBAIRAI APP © 2026</footer>
+</body>
+</html>

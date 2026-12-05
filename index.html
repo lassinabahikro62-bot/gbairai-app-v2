@@ -2,121 +2,120 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#075E54">
-  <title>GBAIRAI APP</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f4f7f8;
-      color: #172b2b;
-    }
-    header {
-      background: #075e54;
-      color: white;
-      padding: 22px 18px;
-    }
-    header h1 { margin: 0; font-size: 25px; }
-    header p { margin: 6px 0 0; opacity: .85; }
-    .search { padding: 15px; }
-    .search input {
-      width: 100%;
-      padding: 14px;
-      border: 0;
-      border-radius: 12px;
-      background: white;
-      font-size: 15px;
-    }
-    .tabs {
-      display: flex;
-      justify-content: space-around;
-      background: white;
-      padding: 14px 4px;
-      font-weight: bold;
-      color: #075e54;
-    }
-    .section { padding: 18px; }
-    .section h2 { font-size: 19px; }
-    .welcome {
-      background: white;
-      border-radius: 16px;
-      padding: 20px;
-      box-shadow: 0 3px 12px #0000000d;
-    }
-    .welcome h2 { color: #075e54; }
-    .welcome p { line-height: 1.5; color: #617171; }
-    .person {
-      display: flex;
-      align-items: center;
-      gap: 13px;
-      background: white;
-      padding: 14px;
-      margin-top: 10px;
-      border-radius: 13px;
-    }
-    .avatar {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      background: #d8eee9;
-      color: #075e54;
-      display: grid;
-      place-items: center;
-      font-weight: bold;
-      font-size: 18px;
-    }
-    .person p { margin: 5px 0 0; color: #849090; font-size: 13px; }
-    footer {
-      text-align: center;
-      padding: 25px;
-      color: #849090;
-      font-size: 12px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#075e54">
+<title>GBAIRAI APP</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#edf3f2;color:#18302d;min-height:100vh;display:grid;place-items:center;padding:18px}
+.card{width:100%;max-width:410px;background:white;border-radius:24px;padding:28px;box-shadow:0 12px 40px #12352a16}
+.logo{width:65px;height:65px;border-radius:20px;background:#075e54;color:white;display:grid;place-items:center;font-size:28px;font-weight:bold;margin:auto}
+h1{text-align:center;color:#075e54;margin-bottom:5px}
+.subtitle{text-align:center;color:#788985;margin-top:0;margin-bottom:25px}
+.tabs{display:flex;background:#edf3f2;padding:5px;border-radius:12px;margin-bottom:22px}
+.tabs button{flex:1;border:0;padding:12px;border-radius:9px;background:transparent;color:#52645f;font-weight:bold}
+.tabs button.active{background:white;color:#075e54;box-shadow:0 2px 7px #00000010}
+label{display:block;font-size:13px;font-weight:bold;margin:14px 0 7px}
+input{width:100%;padding:14px;border:1px solid #dce6e2;border-radius:11px;font-size:15px;outline:none}
+input:focus{border-color:#07816e}
+.submit{width:100%;border:0;border-radius:12px;background:#075e54;color:white;padding:15px;font-size:16px;font-weight:bold;margin-top:22px}
+.message{text-align:center;font-size:13px;color:#64756f;line-height:1.5;margin-top:18px}
+.hidden{display:none}
+.status{margin-top:15px;text-align:center;font-size:14px;line-height:1.5}
+</style>
 </head>
 <body>
-  <header>
-    <h1>GBAIRAI APP</h1>
-    <p>Connecte-toi au monde.</p>
-  </header>
+<main class="card">
+  <div class="logo">G</div>
+  <h1>GBAIRAI APP</h1>
+  <p class="subtitle">Connecte-toi au monde.</p>
 
-  <div class="search">
-    <input type="search" placeholder="Rechercher une discussion...">
+  <div class="tabs">
+    <button id="loginTab" class="active" type="button">Connexion</button>
+    <button id="signupTab" type="button">Inscription</button>
   </div>
 
-  <nav class="tabs">
-    <span>Discussions</span>
-    <span>Contacts</span>
-    <span>Profil</span>
-  </nav>
+  <form id="loginForm">
+    <label for="loginEmail">Adresse e-mail</label>
+    <input id="loginEmail" type="email" placeholder="exemple@email.com" required>
+    <label for="loginPassword">Mot de passe</label>
+    <input id="loginPassword" type="password" minlength="6" placeholder="Ton mot de passe" required>
+    <button class="submit" type="submit">Se connecter</button>
+  </form>
 
-  <main class="section">
-    <div class="welcome">
-      <h2>Bienvenue sur GBAIRAI APP</h2>
-      <p>Une nouvelle façon de communiquer avec tes proches, simplement et rapidement.</p>
-    </div>
+  <form id="signupForm" class="hidden">
+    <label for="signupName">Nom affiché</label>
+    <input id="signupName" type="text" maxlength="40" placeholder="Ton nom" required>
+    <label for="signupEmail">Adresse e-mail</label>
+    <input id="signupEmail" type="email" placeholder="exemple@email.com" required>
+    <label for="signupPassword">Mot de passe</label>
+    <input id="signupPassword" type="password" minlength="6" placeholder="6 caractères minimum" required>
+    <button class="submit" type="submit">Créer mon compte</button>
+  </form>
 
-    <h2>Discussions récentes</h2>
+  <div id="status" class="status" role="status"></div>
+  <p class="message">En créant un compte, tu acceptes d'utiliser GBAIRAI APP de manière responsable.</p>
+</main>
 
-    <div class="person">
-      <div class="avatar">A</div>
-      <div><strong>Aminata</strong><p>Bienvenue sur GBAIRAI APP !</p></div>
-    </div>
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
-    <div class="person">
-      <div class="avatar">K</div>
-      <div><strong>Kévin</strong><p>Salut, comment vas-tu ?</p></div>
-    </div>
+const SUPABASE_URL = 'COLLE_TON_PROJECT_URL';
+const SUPABASE_PUBLISHABLE_KEY = 'COLLE_TA_PUBLISHABLE_KEY';
 
-    <div class="person">
-      <div class="avatar">S</div>
-      <div><strong>Sarah</strong><p>À bientôt !</p></div>
-    </div>
-  </main>
+const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
-  <footer>GBAIRAI APP © 2026</footer>
-<script type="module" src="./supabase.js"></script></body>
+const loginTab = document.getElementById('loginTab');
+const signupTab = document.getElementById('signupTab');
+const loginForm = document.getElementById('loginForm');
+const signupForm = document.getElementById('signupForm');
+const status = document.getElementById('status');
+
+function showForm(mode) {
+  const signup = mode === 'signup';
+  loginForm.classList.toggle('hidden', signup);
+  signupForm.classList.toggle('hidden', !signup);
+  loginTab.classList.toggle('active', !signup);
+  signupTab.classList.toggle('active', signup);
+  status.textContent = '';
+}
+
+loginTab.addEventListener('click', () => showForm('login'));
+signupTab.addEventListener('click', () => showForm('signup'));
+
+signupForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  status.textContent = 'Création du compte en cours...';
+
+  const name = document.getElementById('signupName').value.trim();
+  const email = document.getElementById('signupEmail').value.trim();
+  const password = document.getElementById('signupPassword').value;
+
+  const { error } = await supabase.auth.signUp({
+    email,
+    password,
+    options: { data: { display_name: name } }
+  });
+
+  status.textContent = error
+    ? 'Erreur : ' + error.message
+    : 'Compte créé ! Vérifie ta boîte e-mail pour confirmer ton adresse.';
+});
+
+loginForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  status.textContent = 'Connexion en cours...';
+
+  const email = document.getElementById('loginEmail').value.trim();
+  const password = document.getElementById('loginPassword').value;
+
+  const { error } = await supabase.auth.signInWithPassword({ email, password });
+
+  status.textContent = error
+    ? 'Erreur : ' + error.message
+    : 'Connexion réussie ! La prochaine étape sera ton espace de discussion.';
+});
+</script>
+</body>
 </html>
